@@ -193,6 +193,22 @@ upgrades a database that still has the old `ask_chunk` rows. Conversation,
 follow-up context, streaming, and the conversation migration have additional
 tests under `ask/tests/` and `core/tests/`.
 
+### Measure test coverage
+
+After changing dependencies, rebuild the containers with `docker compose up -d --build`.
+With the services running, run the tests under coverage.py:
+
+```sh
+docker compose exec -e COVERAGE_FILE=/tmp/documentsai.coverage api coverage run --source=ask,core,documents,users manage.py test
+docker compose exec -e COVERAGE_FILE=/tmp/documentsai.coverage api coverage report -m --omit="*/tests/*,*/migrations/*"
+```
+
+The report measures statement coverage for the four application packages. It
+excludes test and migration files and lists lines the test run did not execute.
+The coverage data is stored inside the API container under `/tmp`, so generate
+and save the report before recreating the container. These commands run the
+tests against a separate test database.
+
 ## Evaluate answer quality
 
 The 20-question evaluation set and how to run it are in [evals/README.md](evals/README.md):
