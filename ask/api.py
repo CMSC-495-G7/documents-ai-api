@@ -1,12 +1,17 @@
+import json
 import logging
 import time
 
+from django.db.models import OuterRef, Subquery
+from django.db import transaction
+from django.http import StreamingHttpResponse
 from ninja import Router
 from ninja.errors import HttpError
 
-from ask.models import Answer
-from ask.schemas import AskHistoryOut, AskIn, AskOut, AskSettingsIn, AskSettingsOut
-from ask.services import ask_question
+from ask.models import Answer, Conversation
+from ask.schemas import AskHistoryOut, AskIn, AskOut, AskSettingsIn, AskSettingsOut, ConversationOut, \
+    ConversationHistoryOut
+from ask.services import INSTRUCTIONS, NO_ANSWER, ask_question, build_prompt, prepare_question, save_answer
 from core import llm
 from users.permissions import IsAdmin, IsEmployeeOrAdmin, workspace_queryset
 from users.schemas import ErrorOut
@@ -38,13 +43,24 @@ def answer_out(answer):
     response={200: AskOut, 422: ErrorOut, 502: ErrorOut},
 )
 def ask(request, payload: AskIn):
+    conversation = None
     question = payload.question.strip()
     if not question:
         raise HttpError(422, "Ask a question.")
 
     started = time.monotonic()
+
+    if payload.conversation_id is not None:
+        conversation = (
+            workspace_queryset(Conversation, request.auth)
+            .filter(pk=payload.conversation_id, user=request.auth)
+            .first()
+        )
+        if conversation is None:
+            raise HttpError(404, "Conversation not found.")
+
     try:
-        answer = ask_question(request.auth, question)
+        answer = ask_question(request.auth, question, conversation)
     except llm.LLMError:
         logger.warning("Answer failed after %.1f s", time.monotonic() - started)
         raise HttpError(502, UNAVAILABLE)
@@ -66,10 +82,67 @@ def get_history(request):
     )[:HISTORY_LIMIT]
 
 
-@router.post("/stream", auth=IsEmployeeOrAdmin(), response={501: ErrorOut})
+def stream_event(name, data):
+    return f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@router.post("/stream", auth=IsEmployeeOrAdmin(), response={422: ErrorOut, 404: ErrorOut, 502: ErrorOut})
 def ask_stream(request, payload: AskIn):
-    # TODO: Placeholder. Will stream the answer word by word, OpenAI only
-    raise HttpError(501, "Streaming answers aren't available yet.")
+    question = payload.question.strip()
+    if not question:
+        raise HttpError(422, "Ask a question.")
+
+    user = request.auth
+    conversation = None
+    if payload.conversation_id is not None:
+        conversation = (
+            workspace_queryset(Conversation, user)
+            .filter(pk=payload.conversation_id, user=user)
+            .first()
+        )
+        if conversation is None:
+            raise HttpError(404, "Conversation not found.")
+
+    try:
+        matches, previous_turns = prepare_question(user, question, conversation)
+    except llm.LLMError:
+        raise HttpError(502, UNAVAILABLE)
+
+    provider = user.workspace.answer_provider
+
+    def events():
+        stream = None
+        try:
+            if matches:
+                stream = llm.stream_answer(
+                    build_prompt(question, matches, previous_turns), INSTRUCTIONS, provider
+                )
+                parts = []
+                for part in stream:
+                    parts.append(part)
+                    yield stream_event("delta", {"text": part})
+                text = "".join(parts)
+                model = llm.answer_model(provider)
+            else:
+                text = NO_ANSWER
+                model = ""
+                yield stream_event("delta", {"text": text})
+
+            with transaction.atomic():
+                answer = save_answer(user, question, text, model, bool(matches), matches, conversation)
+                result = AskOut.model_validate(answer_out(answer)).model_dump(mode="json")
+            yield stream_event("done", result)
+        except Exception as error:
+            logger.warning("Answer stream failed: %s", llm.describe_error(error))
+            yield stream_event("error", {"detail": UNAVAILABLE})
+        finally:
+            if stream is not None:
+                stream.close()
+
+    response = StreamingHttpResponse(events(), content_type="text/event-stream")
+    response["Cache-Control"] = "no-cache"
+    response["X-Accel-Buffering"] = "no"
+    return response
 
 
 def settings_for(workspace):
@@ -97,6 +170,64 @@ def update_settings(request, payload: AskSettingsIn):
     workspace.answer_provider = provider
     workspace.save(update_fields=["answer_provider"])
     return settings_for(workspace)
+
+
+@router.get(
+    "/conversations",
+    auth=IsEmployeeOrAdmin(),
+    response=list[ConversationHistoryOut],
+)
+def list_conversations(request):
+    first_question = (
+        Answer.objects
+        .filter(conversation_id=OuterRef("pk"))
+        .order_by("created_at", "id")
+        .values("question")[:1]
+    )
+
+    conversations = (
+        workspace_queryset(Conversation, request.auth)
+        .filter(user=request.auth)
+        .order_by("-created_at", "-id")
+        .annotate(question=Subquery(first_question))
+    )[:HISTORY_LIMIT]
+
+    return conversations
+
+
+@router.get(
+    "/conversations/{int:conversation_id}",
+    auth=IsEmployeeOrAdmin(),
+    response={200: ConversationOut, 404: ErrorOut},
+)
+def get_conversation(request, conversation_id: int):
+    conversation = (
+        workspace_queryset(Conversation, request.auth)
+        .filter(pk=conversation_id, user=request.auth)
+        .first()
+    )
+    if conversation is None:
+        raise HttpError(404, "Conversation not found.")
+
+    answers = conversation.answers.order_by("created_at", "id").prefetch_related("citations")
+    return {
+        "id": conversation.id,
+        "created_at": conversation.created_at,
+        "answers": [answer_out(answer) for answer in answers],
+    }
+
+
+@router.post(
+    "/conversations",
+    auth=IsEmployeeOrAdmin(),
+    response=ConversationOut,
+)
+def create_conversation(request):
+    conversation = Conversation.objects.create(
+        user=request.auth,
+        workspace=request.auth.workspace
+    )
+    return conversation
 
 
 @router.get(

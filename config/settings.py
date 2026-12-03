@@ -107,7 +107,7 @@ HUEY = {
 LLM_PROVIDER = env("LLM_PROVIDER", default="fake")
 OPENAI_API_KEY = env("OPENAI_API_KEY", default="")
 EMBEDDING_MODEL = env("EMBEDDING_MODEL", default="text-embedding-3-small")
-CHAT_MODEL = env("CHAT_MODEL", default="gpt-5-mini")
+CHAT_MODEL = env("CHAT_MODEL", default="gpt-6-luna")
 # Gemini can write answers too (Settings in the UI). Free key: https://aistudio.google.com/apikey
 GEMINI_API_KEY = env("GEMINI_API_KEY", default="")
 GEMINI_BASE_URL = env(

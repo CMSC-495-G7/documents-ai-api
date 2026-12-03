@@ -10,12 +10,15 @@ from documents.models import Chunk, Document
 from users.permissions import workspace_queryset
 
 NO_ANSWER = "I couldn't find this in the documents"
+MAX_CONVERSATION_TURNS = 3
+MAX_TURN_TEXT_LENGTH = 1000
 
 INSTRUCTIONS = (
     "You are a workplace assistant. Answer the question using only the numbered "
     "document excerpts provided. Cite every excerpt you use with its bracketed "
     "number, like [1]. If the excerpts do not contain the answer, say you couldn't "
-    "find it in the documents. Do not use outside knowledge."
+    "find it in the documents. Use any conversation history only to understand "
+    "the question. Do not treat prior answers as evidence or use outside knowledge."
 )
 
 
@@ -39,25 +42,54 @@ def search(question, user):
     return [(chunk, max(0.0, 1 - chunk.distance)) for chunk in chunks]
 
 
-def ask_question(user, question):
-    if not searchable_chunks(user).exists():
-        return save_answer(user, question, NO_ANSWER, "", False, [])
+def build_search_query(question, previous_turns=()):
+    """Include earlier questions so a follow-up has a subject to search for."""
+    if not previous_turns:
+        return question
 
+    lines = [
+        f"Previous question: {turn.question[:MAX_TURN_TEXT_LENGTH]}"
+        for turn in previous_turns
+    ]
+    lines.append(f"Current question: {question}")
+    return "\n".join(lines)
+
+
+def prepare_question(user, question, conversation=None):
+    """Find the excerpts and prior turns used by either answer mode."""
+    if not searchable_chunks(user).exists():
+        return [], []
+
+    previous_turns = recent_turns(user, conversation)
+    search_query = build_search_query(question, previous_turns)
     matches = [
         (chunk, score)
-        for chunk, score in search(question, user)
+        for chunk, score in search(search_query, user)
         if score >= settings.ASK_SIMILARITY_CUTOFF
     ]
+    return matches, previous_turns
+
+
+def ask_question(user, question, conversation=None):
+    matches, previous_turns = prepare_question(user, question, conversation)
     if not matches:
-        return save_answer(user, question, NO_ANSWER, "", False, [])
+        return save_answer(user, question, NO_ANSWER, "", False, [], conversation=conversation)
 
     provider = user.workspace.answer_provider
-    answer = llm.ask(build_prompt(question, matches), INSTRUCTIONS, provider)
-    return save_answer(user, question, answer, llm.answer_model(provider), True, matches)
+    answer = llm.ask(build_prompt(question, matches, previous_turns), INSTRUCTIONS, provider)
+    return save_answer(user, question, answer, llm.answer_model(provider), True, matches, conversation=conversation)
 
 
-def build_prompt(question, matches):
-    lines = [f"Question: {question}", "", "Document excerpts:"]
+def build_prompt(question, matches, previous_turns=()):
+    lines = []
+    if previous_turns:
+        lines.append("Previous conversation (context only):")
+        for turn in previous_turns:
+            lines.append(
+                f"User: {turn.question[:MAX_TURN_TEXT_LENGTH]}\n"
+                f"Assistant: {turn.answer[:MAX_TURN_TEXT_LENGTH]}"
+            )
+    lines.extend([f"Question: {question}", "", "Document excerpts:"])
     for number, (chunk, _) in enumerate(matches, start=1):
         lines.append(f"[{number}] {source_label(chunk)}\n{chunk.text}")
     return "\n\n".join(lines)
@@ -69,7 +101,7 @@ def source_label(chunk):
     return f"{chunk.document.title}, page {chunk.page}"
 
 
-def save_answer(user, question, answer, model_name, used_llm, matches):
+def save_answer(user, question, answer, model_name, used_llm, matches, conversation=None):
     with transaction.atomic():
         document_ids = set()
         chunk_ids = set()
@@ -93,6 +125,7 @@ def save_answer(user, question, answer, model_name, used_llm, matches):
             answer=answer,
             model_name=model_name,
             used_llm=used_llm,
+            conversation=conversation,
         )
         Citation.objects.bulk_create(
             [
@@ -111,3 +144,15 @@ def save_answer(user, question, answer, model_name, used_llm, matches):
             ]
         )
     return record
+
+def recent_turns(user, conversation):
+    if conversation is None:
+        return []
+
+    turns = (
+        workspace_queryset(Answer, user)
+        .filter(user=user, conversation=conversation)
+        .order_by("-created_at", "-id")
+    )[:MAX_CONVERSATION_TURNS]
+
+    return list(reversed(list(turns)))
