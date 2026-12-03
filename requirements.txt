@@ -14,6 +14,8 @@ certifi==2026.10.23
     #   httpx
 colorama==0.4.6 ; sys_platform == 'win32'
     # via tqdm
+coverage==7.18.0
+    # via -r requirements.in
 distro==1.9.0
     # via openai
 django==5.2.18

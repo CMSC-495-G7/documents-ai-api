@@ -37,6 +37,26 @@ class StreamingAskTests(TransactionTestCase):
             events.append((name.removeprefix("event: "), json.loads(data.removeprefix("data: "))))
         return events
 
+    @patch("core.llm.embed", side_effect=LLMError("private provider detail"))
+    def test_retrieval_failure_returns_502_without_saving(self, embed):
+        response = self.ask(self.conversation.id)
+
+        self.assertEqual(response.status_code, 502)
+        self.assertNotIn("private", response.content.decode())
+        self.assertFalse(Answer.objects.exists())
+
+    def test_whitespace_question_is_rejected_without_saving(self):
+        token = create_access_token(self.user)
+        response = self.client.post(
+            "/api/ask/stream",
+            data=json.dumps({"question": "   ", "conversation_id": self.conversation.id}),
+            content_type="application/json",
+            headers=auth_header(token),
+        )
+
+        self.assertEqual(response.status_code, 422)
+        self.assertFalse(Answer.objects.exists())
+
     @patch("core.llm.stream_answer", side_effect=lambda *args: (part for part in ["Hello ", "world [1]."]))
     @patch("core.llm.embed", return_value=[vector(0)])
     def test_streams_and_saves_gemini_answer_with_citation(self, embed, stream):

@@ -106,6 +106,20 @@ class FailureMessageTests(TestCase):
 
 
 class GoodDocumentTests(ProcessingTestCase):
+    @patch("documents.processing.open_file")
+    def test_deleted_before_processing_does_not_open_file(self, open_file):
+        document = make_saved_document(self.workspace, pdf_with("Policy"))
+
+        def delete_before_claim(selected, status):
+            Document.objects.filter(pk=selected.pk).delete()
+            return set_status(selected, status)
+
+        with patch("documents.processing.set_status", side_effect=delete_before_claim):
+            process_document(document.pk)
+
+        open_file.assert_not_called()
+        self.assertFalse(Document.objects.filter(pk=document.pk).exists())
+
     def test_pdf_ends_up_ready(self):
         document = make_saved_document(self.workspace, pdf_with("Dental is covered.", "You get 20 days."))
 

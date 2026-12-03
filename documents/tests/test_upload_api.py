@@ -26,6 +26,13 @@ class UploadTestCase(TempStorageMixin, TestCase):
 
 
 class GoodUploadTests(UploadTestCase):
+    @patch("documents.api.Document.objects.create", side_effect=RuntimeError("database failed"))
+    def test_database_failure_removes_saved_file(self, create):
+        with self.assertRaisesRegex(RuntimeError, "database failed"):
+            self.upload(pdf_upload())
+
+        self.assert_nothing_saved()
+
     def test_pdf_upload_is_saved_and_queued(self):
         response = self.upload(pdf_upload("Employee Handbook.pdf"))
 

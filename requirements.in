@@ -10,3 +10,4 @@ redis>=5,<8
 pypdf>=5,<7
 python-docx>=1.1,<2
 openai>=1.60,<3
+coverage>=7,<8
