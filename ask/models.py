@@ -5,6 +5,22 @@ from documents.models import Chunk, Document
 from users.models import Workspace
 
 
+class Conversation(models.Model):
+    """A group of questions and answers owned by one user."""
+
+    workspace = models.ForeignKey(Workspace, on_delete=models.CASCADE, related_name="conversations")
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="conversations",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Conversation {self.id}"
+
+
 class Answer(models.Model):
     """A saved question and the answer the API returned for it."""
 
@@ -13,6 +29,13 @@ class Answer(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         null=True,
+        related_name="answers",
+    )
+    conversation = models.ForeignKey(
+        Conversation,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="answers",
     )
     question = models.TextField()

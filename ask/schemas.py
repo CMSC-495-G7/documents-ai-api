@@ -7,6 +7,7 @@ from pydantic import Field
 
 class AskIn(Schema):
     question: Annotated[str, Field(min_length=1, max_length=2000)]
+    conversation_id: int | None = None
 
 
 class CitationOut(Schema):
@@ -28,6 +29,17 @@ class AskOut(Schema):
     model: str
     citations: list[CitationOut]
 
+
+class ConversationOut(Schema):
+    id: int
+    created_at: datetime
+    answers: list[AskOut]
+
+
+class ConversationHistoryOut(Schema):
+    id: int
+    created_at: datetime
+    question: str | None
 
 # The sidebar list. The answer comes from GET /api/ask/{id}
 class AskHistoryOut(Schema):

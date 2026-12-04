@@ -444,10 +444,14 @@ class ProviderFailureTests(AskTestCase):
 
 
 class AskStreamTests(AskTestCase):
-    def test_is_not_built_yet(self):
+    def test_without_documents_streams_not_found(self):
         response = self.ask(path="/api/ask/stream")
-        self.assertEqual(response.status_code, 501)
-        self.assertEqual(response.json(), {"detail": "Streaming answers aren't available yet."})
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.streaming)
+        body = b"".join(response.streaming_content).decode()
+        self.assertIn("event: delta", body)
+        self.assertIn("I couldn't find this in the documents", body)
+        self.assertIn("event: done", body)
 
     def test_no_token_gets_401(self):
         response = self.client.post(

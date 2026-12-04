@@ -4,8 +4,9 @@ Local Django Ninja API with PostgreSQL 17 and pgvector. This is a development
 scaffold: health checks, interactive API documentation, sign-in, document upload,
 background document ingestion, and question answering are available.
 
-To check the Alpha release end to end (setup, all tests, the main workflow and the
-AI evaluation), follow [VERIFY.md](VERIFY.md).
+To check the tagged Alpha release end to end, follow [VERIFY.md](VERIFY.md).
+The instructions below describe the current code, including changes made after
+that release.
 
 ## Django apps
 
@@ -21,14 +22,16 @@ AI evaluation), follow [VERIFY.md](VERIFY.md).
   prints the 5 closest chunks.
 - `ask`: `POST /api/ask` searches the ready documents' chunks in the user's
   workspace, skips the LLM below the similarity cutoff, and saves each answer
-  with its citations. `GET`/`PATCH /api/ask/settings` picks who writes the
-  answers (OpenAI or Gemini, admins only). `POST /api/ask/stream` is a
-  placeholder (501).
+  with its citations. Conversation endpoints group answers and support follow-up
+  questions. `POST /api/ask/stream` streams an answer as server-sent events.
+  `GET /api/ask/settings` lists providers; admins can choose an answer provider
+  with `PATCH /api/ask/settings`.
 
 `core/llm.py` makes every LLM call. Embeddings use OpenAI. Answers use OpenAI
 or Gemini, picked per workspace. `LLM_PROVIDER` in `.env` is `fake` (default, no
 key, used by every test) or `openai` (needs `OPENAI_API_KEY`, plus
-`GEMINI_API_KEY` to allow Gemini answers).
+`GEMINI_API_KEY` to allow Gemini answers). The default OpenAI answer model is
+`CHAT_MODEL=gpt-6-luna`; set `CHAT_MODEL` in `.env` to override it.
 
 ## Services
 
@@ -117,16 +120,51 @@ other requests. Every endpoint needs a token unless it sets `auth=None`.
 `POST /api/ask` takes `{"question": "How many vacation days do I get?"}` and
 returns the question, the answer, the model name, and the cited chunks (document
 title, page or section, text, and score), best match first. It only searches
-`ready` documents in the user's workspace and saves every question, answer, and
-citation.
+`ready` documents in the user's workspace and saves each completed question,
+answer, and citation.
+
+To ask follow-up questions in a conversation:
+
+1. Call `POST /api/ask/conversations` to create an empty conversation and keep
+   the returned `id`.
+2. Include that ID in the question payload, for example
+   `{"question": "Who is eligible?", "conversation_id": 123}`. The ID is
+   optional for callers that only need a standalone answer.
+3. Call `GET /api/ask/conversations/{id}` to retrieve the conversation and its
+   answers in chronological order. `GET /api/ask/conversations` lists the user's
+   20 most recently created conversations, newest first.
+
+Conversations and saved answers are restricted to their owner and workspace.
+For a follow-up, the API uses up to three previous turns as context to interpret
+the question; retrieved document excerpts remain the evidence for the answer.
+When the conversation migrations run, each existing answer is placed in its own
+conversation. Existing answer links and citations remain available.
+
+### Streaming answers
+
+`POST /api/ask/stream` accepts the same JSON payload and authentication as
+`POST /api/ask`, but returns `text/event-stream`. The UI uses this endpoint to
+display an answer as it arrives. Each event has a JSON `data` field:
+
+- `delta`: an answer fragment, for example `{"text": "Employees"}`.
+- `done`: the saved answer object, including its ID, model, and citations.
+- `error`: an error object with a `detail` message if the stream fails after it
+  has started. A partial answer is not saved when generation fails.
+
+Validation and retrieval errors before the stream begins use HTTP error
+responses. Once streaming has begun, clients should handle an `error` event or
+an interrupted stream rather than rely on the HTTP status alone. A `done`
+event signals that the answer was saved successfully.
 
 Answers come from OpenAI by default. Admins can switch their workspace to Gemini
 in the UI's Settings (`PATCH /api/ask/settings`), which needs `GEMINI_API_KEY` in
 `.env`. Embeddings always use OpenAI. With `LLM_PROVIDER=fake` (the default),
 nothing calls out.
 
-If the AI service fails or takes longer than `LLM_TIMEOUT_SECONDS`, the endpoint
-returns a clear 502. If the best chunk scores below `ASK_SIMILARITY_CUTOFF`, the
+If the AI service fails or takes longer than `LLM_TIMEOUT_SECONDS`, a regular
+request or a streaming request that has not started returns a 502. A streaming
+failure after the response starts is reported as an `error` event. If the best
+chunk scores below `ASK_SIMILARITY_CUTOFF`, the
 LLM is skipped and the answer is `"I couldn't find this in the documents"` with
 no citations.
 
@@ -151,7 +189,9 @@ Tests create and remove a separate test database. They check the health and
 readiness endpoints, API docs, database failures, and a real pgvector operation.
 `ask/tests/test_workflow.py` runs the whole flow through the API (upload, processing,
 ask, citation, history, file) and its failure cases, and `ask/tests/test_migrations.py`
-upgrades a database that still has the old `ask_chunk` rows.
+upgrades a database that still has the old `ask_chunk` rows. Conversation,
+follow-up context, streaming, and the conversation migration have additional
+tests under `ask/tests/` and `core/tests/`.
 
 ## Evaluate answer quality
 

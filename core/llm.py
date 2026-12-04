@@ -45,6 +45,11 @@ def ask(prompt, instructions="", provider="openai"):
     return get_answer_provider(provider).ask(prompt, instructions)
 
 
+def stream_answer(prompt, instructions="", provider="openai"):
+    """Yield answer text as it arrives from the selected provider."""
+    yield from get_answer_provider(provider).stream_answer(prompt, instructions)
+
+
 def get_provider():
     """The one used for embeddings."""
     name = settings.LLM_PROVIDER
@@ -95,6 +100,13 @@ class FakeProvider:
 
     def ask(self, prompt, instructions=""):
         return f"Fake answer to: {prompt[:200]}"
+
+    def stream_answer(self, prompt, instructions=""):
+        answer = self.ask(prompt, instructions)
+        chunk_size = 10
+
+        for chunk_start in range(0, len(answer), chunk_size):
+            yield answer[chunk_start: chunk_start + chunk_size]
 
 
 def fake_vector(text):
@@ -147,6 +159,35 @@ class OpenAIProvider:
             raise LLMError("The AI service didn't answer. Try again later.") from error
         return response.output_text
 
+    def stream_answer(self, prompt, instructions=""):
+        extra = {"instructions": instructions} if instructions else {}
+        stream = None
+        completed = False
+        has_text = False
+        try:
+            stream = self.answer_client.responses.create(
+                model=settings.CHAT_MODEL, input=prompt, stream=True, **extra
+            )
+            for event in stream:
+                if event.type == "response.output_text.delta":
+                    text = event.delta
+                    if text:
+                        has_text = has_text or bool(text.strip())
+                        yield text
+                elif event.type == "response.completed":
+                    completed = True
+                elif event.type in {"response.failed", "response.incomplete", "error", "response.refusal.delta"}:
+                    raise LLMError("The AI service didn't answer. Try again later.")
+        except openai.OpenAIError as error:
+            logger.warning("OpenAI answer stream failed: %s", describe_error(error))
+            raise LLMError("The AI service didn't answer. Try again later.") from error
+        finally:
+            if stream is not None:
+                stream.close()
+
+        if not completed or not has_text:
+            raise LLMError("The AI service didn't answer. Try again later.")
+
 
 class GeminiProvider:
     """Answers only. Gemini has an OpenAI-compatible endpoint, so it's the same client."""
@@ -178,3 +219,39 @@ class GeminiProvider:
         if not isinstance(content, str) or not content.strip():
             raise LLMError("The AI service didn't answer. Try again later.")
         return content
+
+    def stream_answer(self, prompt, instructions=""):
+        messages = [{"role": "user", "content": prompt}]
+        if instructions:
+            messages.insert(0, {"role": "system", "content": instructions})
+        stream = None
+        completed = False
+        has_text = False
+        try:
+            stream = self.client.chat.completions.create(
+                model=settings.GEMINI_CHAT_MODEL, messages=messages, stream=True
+            )
+            for event in stream:
+                choices = getattr(event, "choices", None)
+                if not choices:
+                    continue
+                choice = choices[0]
+                delta = getattr(choice, "delta", None)
+                text = getattr(delta, "content", None)
+                if isinstance(text, str) and text:
+                    has_text = has_text or bool(text.strip())
+                    yield text
+                finish_reason = getattr(choice, "finish_reason", None)
+                if finish_reason == "stop":
+                    completed = True
+                elif finish_reason is not None:
+                    raise LLMError("The AI service didn't answer. Try again later.")
+        except openai.OpenAIError as error:
+            logger.warning("Gemini answer stream failed: %s", describe_error(error))
+            raise LLMError("The AI service didn't answer. Try again later.") from error
+        finally:
+            if stream is not None:
+                stream.close()
+
+        if not completed or not has_text:
+            raise LLMError("The AI service didn't answer. Try again later.")
