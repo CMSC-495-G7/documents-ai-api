@@ -38,6 +38,7 @@ chroma/
 vectorstore/
 embeddings_cache/
 eval_results/
+evals/performance-results/
 
 # Secrets and keys
 *.env

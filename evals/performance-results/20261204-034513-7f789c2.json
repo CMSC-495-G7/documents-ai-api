@@ -1,0 +1,2543 @@
+{
+  "timestamp_utc": "2026-12-04T03:45:13+00:00",
+  "commit": "7f789c2",
+  "provider_mode": "openai",
+  "answer_provider": "openai",
+  "answer_model": "gpt-6-luna",
+  "embedding_model": "text-embedding-3-small",
+  "similarity_cutoff": 0.4,
+  "runtime": {
+    "client": "Python inside API container",
+    "python": "3.14.10",
+    "server": "Django development server",
+    "corpus": "one synthetic ready document and one chunk"
+  },
+  "cases": [
+    {
+      "workload": "document_list",
+      "workers": 1,
+      "repeat": 1,
+      "summary": {
+        "attempts": 30,
+        "successes": 30,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 0.249,
+        "attempts_per_second": 120.52,
+        "successes_per_second": 120.52,
+        "median_success_ms": 8.07,
+        "p95_success_ms": 9.4,
+        "max_success_ms": 9.48
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.9,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.97,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.22,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.2,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.98,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.02,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.64,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.93,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.06,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.82,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.02,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 9.4,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.59,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.27,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.93,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.7,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.69,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.46,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.09,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.2,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.52,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 9.48,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.57,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.96,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.76,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.85,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.73,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.78,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.85,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.39,
+          "first_delta_ms": null
+        }
+      ]
+    },
+    {
+      "workload": "document_list",
+      "workers": 1,
+      "repeat": 2,
+      "summary": {
+        "attempts": 30,
+        "successes": 30,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 0.248,
+        "attempts_per_second": 120.98,
+        "successes_per_second": 120.98,
+        "median_success_ms": 8.18,
+        "p95_success_ms": 8.86,
+        "max_success_ms": 8.9
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.86,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.74,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.29,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.84,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.17,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.17,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.62,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.9,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.68,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.87,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.26,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.81,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.95,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.89,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.67,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.45,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.52,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.27,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.2,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.73,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.99,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.55,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.24,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.06,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.74,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.71,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.86,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.53,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.37,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.11,
+          "first_delta_ms": null
+        }
+      ]
+    },
+    {
+      "workload": "document_list",
+      "workers": 1,
+      "repeat": 3,
+      "summary": {
+        "attempts": 30,
+        "successes": 30,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 0.257,
+        "attempts_per_second": 116.59,
+        "successes_per_second": 116.59,
+        "median_success_ms": 8.57,
+        "p95_success_ms": 9.15,
+        "max_success_ms": 9.37
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.79,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.99,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.66,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.39,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.99,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.16,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.22,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.09,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.58,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.65,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.57,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.98,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 9.15,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.67,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.89,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.96,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.87,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.48,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.55,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.08,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.74,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.61,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.85,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.85,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.26,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.92,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 9.37,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 7.87,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.26,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 8.81,
+          "first_delta_ms": null
+        }
+      ]
+    },
+    {
+      "workload": "document_list",
+      "workers": 5,
+      "repeat": 1,
+      "summary": {
+        "attempts": 30,
+        "successes": 30,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 0.12,
+        "attempts_per_second": 249.22,
+        "successes_per_second": 249.22,
+        "median_success_ms": 18.07,
+        "p95_success_ms": 24.61,
+        "max_success_ms": 26.61
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 15.04,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.46,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.98,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 24.61,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 26.61,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 18.15,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 15.92,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.31,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 18.39,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.55,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 18.6,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.72,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.09,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.78,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 23.98,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 20.44,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.43,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.99,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.22,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 19.48,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 18.77,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.25,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.97,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.73,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 16.91,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 19.77,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.09,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 15.57,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 13.1,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 11.5,
+          "first_delta_ms": null
+        }
+      ]
+    },
+    {
+      "workload": "document_list",
+      "workers": 5,
+      "repeat": 2,
+      "summary": {
+        "attempts": 30,
+        "successes": 30,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 0.136,
+        "attempts_per_second": 220.98,
+        "successes_per_second": 220.98,
+        "median_success_ms": 20.01,
+        "p95_success_ms": 34.33,
+        "max_success_ms": 37.99
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.07,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 20.67,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 24.07,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 28.07,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 27.62,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 15.92,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 23.82,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.47,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 16.85,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 24.66,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 27.38,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 33.22,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 33.38,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 19.05,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 37.99,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 34.33,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 15.45,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 16.51,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 18.32,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.36,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 22.31,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.03,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 23.27,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 19.34,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.06,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 16.91,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 15.84,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 14.33,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 11.89,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 12.24,
+          "first_delta_ms": null
+        }
+      ]
+    },
+    {
+      "workload": "document_list",
+      "workers": 5,
+      "repeat": 3,
+      "summary": {
+        "attempts": 30,
+        "successes": 30,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 0.29,
+        "attempts_per_second": 103.36,
+        "successes_per_second": 103.36,
+        "median_success_ms": 21.85,
+        "p95_success_ms": 179.62,
+        "max_success_ms": 182.08
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 18.84,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 22.75,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 22.29,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 26.56,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 28.08,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 174.53,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 178.27,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 177.23,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 182.08,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 179.62,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.25,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.98,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 20.6,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 24.95,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.72,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.66,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 20.83,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 20.92,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.98,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 24.4,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.05,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.36,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 19.57,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 22.05,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 22.33,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 22.36,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 20.07,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 17.73,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 13.88,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 12.5,
+          "first_delta_ms": null
+        }
+      ]
+    },
+    {
+      "workload": "document_list",
+      "workers": 10,
+      "repeat": 1,
+      "summary": {
+        "attempts": 30,
+        "successes": 30,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 0.135,
+        "attempts_per_second": 221.78,
+        "successes_per_second": 221.78,
+        "median_success_ms": 40.9,
+        "p95_success_ms": 52.79,
+        "max_success_ms": 55.64
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 32.51,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 32.58,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 33.65,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 36.96,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 40.8,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 47.3,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 48.35,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 50.78,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 52.5,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 55.64,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 34.52,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 44.4,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 45.07,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 52.79,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 31.36,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 48.1,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 46.5,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 48.78,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 44.65,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 46.78,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 39.12,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 41.0,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 32.59,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 46.85,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 39.45,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 40.33,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 35.67,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 30.6,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 35.48,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 34.19,
+          "first_delta_ms": null
+        }
+      ]
+    },
+    {
+      "workload": "document_list",
+      "workers": 10,
+      "repeat": 2,
+      "summary": {
+        "attempts": 30,
+        "successes": 30,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 0.136,
+        "attempts_per_second": 220.79,
+        "successes_per_second": 220.79,
+        "median_success_ms": 43.28,
+        "p95_success_ms": 54.39,
+        "max_success_ms": 57.0
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 23.19,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 28.07,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 30.81,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 44.85,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 46.82,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 45.95,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 50.2,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 50.17,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 53.69,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 54.39,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 35.89,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 43.2,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 38.73,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 36.71,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 42.25,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 48.48,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 46.2,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 43.36,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 54.04,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 57.0,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 47.81,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 49.61,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 35.39,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 49.19,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 30.56,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 35.39,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 34.21,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 35.69,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 21.93,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 24.2,
+          "first_delta_ms": null
+        }
+      ]
+    },
+    {
+      "workload": "document_list",
+      "workers": 10,
+      "repeat": 3,
+      "summary": {
+        "attempts": 30,
+        "successes": 30,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 0.134,
+        "attempts_per_second": 224.39,
+        "successes_per_second": 224.39,
+        "median_success_ms": 41.93,
+        "p95_success_ms": 51.42,
+        "max_success_ms": 51.5
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 32.23,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 36.82,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 37.56,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 45.19,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 44.14,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 44.84,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 47.2,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 48.4,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 47.49,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 51.42,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 34.38,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 44.28,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 43.64,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 39.89,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 40.6,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 46.9,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 43.52,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 48.6,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 51.5,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 47.04,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 37.87,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 38.13,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 43.12,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 28.83,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 40.29,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 40.74,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 29.95,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 29.83,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 37.78,
+          "first_delta_ms": null
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 30.07,
+          "first_delta_ms": null
+        }
+      ]
+    },
+    {
+      "workload": "ask_stream",
+      "workers": 1,
+      "repeat": 1,
+      "summary": {
+        "attempts": 2,
+        "successes": 2,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 1.971,
+        "attempts_per_second": 1.01,
+        "successes_per_second": 1.01,
+        "median_success_ms": 985.14,
+        "p95_success_ms": null,
+        "max_success_ms": 1033.72
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 936.56,
+          "first_delta_ms": 714.76
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 1033.72,
+          "first_delta_ms": 860.75
+        }
+      ]
+    },
+    {
+      "workload": "ask_stream",
+      "workers": 1,
+      "repeat": 2,
+      "summary": {
+        "attempts": 2,
+        "successes": 2,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 1.367,
+        "attempts_per_second": 1.46,
+        "successes_per_second": 1.46,
+        "median_success_ms": 683.02,
+        "p95_success_ms": null,
+        "max_success_ms": 684.79
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 681.26,
+          "first_delta_ms": 495.97
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 684.79,
+          "first_delta_ms": 503.04
+        }
+      ]
+    },
+    {
+      "workload": "ask_stream",
+      "workers": 1,
+      "repeat": 3,
+      "summary": {
+        "attempts": 2,
+        "successes": 2,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 1.588,
+        "attempts_per_second": 1.26,
+        "successes_per_second": 1.26,
+        "median_success_ms": 793.56,
+        "p95_success_ms": null,
+        "max_success_ms": 827.78
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 759.34,
+          "first_delta_ms": 594.28
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 827.78,
+          "first_delta_ms": 658.19
+        }
+      ]
+    },
+    {
+      "workload": "ask_stream",
+      "workers": 2,
+      "repeat": 1,
+      "summary": {
+        "attempts": 4,
+        "successes": 4,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 1.869,
+        "attempts_per_second": 2.14,
+        "successes_per_second": 2.14,
+        "median_success_ms": 797.0,
+        "p95_success_ms": null,
+        "max_success_ms": 1133.43
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 734.89,
+          "first_delta_ms": 552.04
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 799.25,
+          "first_delta_ms": 638.14
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 794.75,
+          "first_delta_ms": 607.16
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 1133.43,
+          "first_delta_ms": 679.07
+        }
+      ]
+    },
+    {
+      "workload": "ask_stream",
+      "workers": 2,
+      "repeat": 2,
+      "summary": {
+        "attempts": 4,
+        "successes": 4,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 1.762,
+        "attempts_per_second": 2.27,
+        "successes_per_second": 2.27,
+        "median_success_ms": 731.62,
+        "p95_success_ms": null,
+        "max_success_ms": 984.4
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 654.35,
+          "first_delta_ms": 488.31
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 984.4,
+          "first_delta_ms": 757.1
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 686.6,
+          "first_delta_ms": 523.36
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 776.63,
+          "first_delta_ms": 589.81
+        }
+      ]
+    },
+    {
+      "workload": "ask_stream",
+      "workers": 2,
+      "repeat": 3,
+      "summary": {
+        "attempts": 4,
+        "successes": 4,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 1.745,
+        "attempts_per_second": 2.29,
+        "successes_per_second": 2.29,
+        "median_success_ms": 854.07,
+        "p95_success_ms": null,
+        "max_success_ms": 923.01
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 887.32,
+          "first_delta_ms": 721.74
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 923.01,
+          "first_delta_ms": 723.43
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 701.18,
+          "first_delta_ms": 546.46
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 820.81,
+          "first_delta_ms": 660.17
+        }
+      ]
+    },
+    {
+      "workload": "ask_stream",
+      "workers": 4,
+      "repeat": 1,
+      "summary": {
+        "attempts": 8,
+        "successes": 8,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 2.266,
+        "attempts_per_second": 3.53,
+        "successes_per_second": 3.53,
+        "median_success_ms": 772.36,
+        "p95_success_ms": null,
+        "max_success_ms": 1494.46
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 679.71,
+          "first_delta_ms": 481.26
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 747.68,
+          "first_delta_ms": 527.83
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 769.53,
+          "first_delta_ms": 579.88
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 801.43,
+          "first_delta_ms": 592.78
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 689.64,
+          "first_delta_ms": 511.78
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 775.19,
+          "first_delta_ms": 575.75
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 815.48,
+          "first_delta_ms": 583.92
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 1494.46,
+          "first_delta_ms": 1337.22
+        }
+      ]
+    },
+    {
+      "workload": "ask_stream",
+      "workers": 4,
+      "repeat": 2,
+      "summary": {
+        "attempts": 8,
+        "successes": 8,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 3.481,
+        "attempts_per_second": 2.3,
+        "successes_per_second": 2.3,
+        "median_success_ms": 721.77,
+        "p95_success_ms": null,
+        "max_success_ms": 3479.63
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 684.55,
+          "first_delta_ms": 505.57
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 765.6,
+          "first_delta_ms": 558.29
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 971.49,
+          "first_delta_ms": 731.24
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 712.26,
+          "first_delta_ms": 531.34
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 712.78,
+          "first_delta_ms": 510.84
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 730.77,
+          "first_delta_ms": 542.81
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 700.69,
+          "first_delta_ms": 514.95
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 3479.63,
+          "first_delta_ms": 3336.89
+        }
+      ]
+    },
+    {
+      "workload": "ask_stream",
+      "workers": 4,
+      "repeat": 3,
+      "summary": {
+        "attempts": 8,
+        "successes": 8,
+        "failures": 0,
+        "success_percent": 100.0,
+        "wall_seconds": 1.578,
+        "attempts_per_second": 5.07,
+        "successes_per_second": 5.07,
+        "median_success_ms": 760.44,
+        "p95_success_ms": null,
+        "max_success_ms": 881.49
+      },
+      "samples": [
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 748.13,
+          "first_delta_ms": 573.12
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 781.18,
+          "first_delta_ms": 657.42
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 821.61,
+          "first_delta_ms": 643.99
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 881.49,
+          "first_delta_ms": 741.12
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 674.14,
+          "first_delta_ms": 503.34
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 766.34,
+          "first_delta_ms": 559.46
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 690.15,
+          "first_delta_ms": 532.65
+        },
+        {
+          "success": true,
+          "http_status": 200,
+          "error": null,
+          "duration_ms": 754.54,
+          "first_delta_ms": 619.86
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-12-04T03:36:46+00:00",
+  "commit": "7f789c2",
+  "provider_mode": "openai",
+  "embedding_model": "text-embedding-3-small",
+  "pdf_pages": 20,
+  "pdf_bytes": 30166,
+  "words_per_page": [
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148,
+    148
+  ],
+  "poll_interval_seconds": 0.25,
+  "timeout_seconds": 320,
+  "scope": "synthetic PDF through upload API, Redis, Huey worker, extraction and real embeddings",
+  "results": [
+    {
+      "trial": 1,
+      "status": "ready",
+      "upload_seconds": 0.024,
+      "ready_or_failure_seconds": 1.078
+    },
+    {
+      "trial": 2,
+      "status": "ready",
+      "upload_seconds": 0.012,
+      "ready_or_failure_seconds": 0.541
+    },
+    {
+      "trial": 3,
+      "status": "ready",
+      "upload_seconds": 0.013,
+      "ready_or_failure_seconds": 0.543
+    }
+  ]
+}
