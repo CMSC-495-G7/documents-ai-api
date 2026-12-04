@@ -119,6 +119,16 @@ class GeminiStreamTests(SimpleTestCase):
         )
         stream.close.assert_called_once()
 
+    def test_skips_events_without_choices_and_keeps_streaming(self, client_class):
+        stream = self.stream_for(client_class, [
+            SimpleNamespace(choices=[]),
+            self.event("Answer"),
+            self.event(finish_reason="stop"),
+        ])
+
+        self.assertEqual(list(GeminiProvider().stream_answer("Question")), ["Answer"])
+        stream.close.assert_called_once()
+
     def test_incomplete_and_empty_streams_fail(self, client_class):
         for events in (
                 [self.event("Partial", finish_reason="length")],
