@@ -1,6 +1,6 @@
 import statistics
+from http.client import HTTPConnection, HTTPException
 from time import perf_counter
-from urllib.request import urlopen
 from urllib.error import URLError
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -10,8 +10,15 @@ import math
 def measure_request() -> float:
     start = perf_counter()
 
-    with urlopen("http://127.0.0.1:8000/api/health", timeout=5) as response:
+    connection = HTTPConnection("127.0.0.1", 8000, timeout=5)
+    try:
+        connection.request("GET", "/api/health")
+        response = connection.getresponse()
+        if response.status >= 300:
+            raise HTTPException(f"Health endpoint returned HTTP {response.status}")
         response.read()
+    finally:
+        connection.close()
 
     end = perf_counter()
     return (end - start) * 1000  # ms
@@ -24,7 +31,7 @@ def measure_multiple_requests(count: int) -> tuple[list[float], int]:
     for _ in range(count):
         try:
             durations.append(measure_request())
-        except (URLError, TimeoutError, ConnectionError):
+        except (URLError, TimeoutError, ConnectionError, HTTPException, OSError):
             failures += 1
 
     return durations, failures
@@ -43,7 +50,7 @@ def measure_concurrent_requests(count: int, workers: int) -> tuple[list[float], 
         for future in as_completed(futures):
             try:
                 durations.append(future.result())
-            except (URLError, TimeoutError, ConnectionError):
+            except (URLError, TimeoutError, ConnectionError, HTTPException, OSError):
                 failures += 1
 
     return durations, failures

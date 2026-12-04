@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime, timezone
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
@@ -10,10 +11,9 @@ import statistics
 import sys
 from time import perf_counter, sleep
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-BASE = "http://127.0.0.1:8000"
+from evals.local_http import local_request
 
 
 def multipart_pdf(pdf, filename):
@@ -28,12 +28,12 @@ def upload_and_wait(token, pdf, trial, timeout):
     headers = {"Authorization": f"Bearer {token}", "Content-Type": f"multipart/form-data; boundary={boundary}"}
     started = perf_counter()
     try:
-        with urlopen(Request(BASE + "/api/documents", headers=headers, data=body, method="POST"), timeout=30) as response:
+        with local_request("/api/documents", headers=headers, data=body, method="POST", timeout=30) as response:
             uploaded = json.loads(response.read())
         upload_seconds = perf_counter() - started
         document_id = uploaded["id"]
         while perf_counter() - started < timeout:
-            with urlopen(Request(BASE + "/api/documents", headers={"Authorization": f"Bearer {token}"}), timeout=10) as response:
+            with local_request("/api/documents", headers={"Authorization": f"Bearer {token}"}, timeout=10) as response:
                 documents = json.loads(response.read())
             document = next((item for item in documents if item["id"] == document_id), None)
             if not document:
@@ -46,9 +46,11 @@ def upload_and_wait(token, pdf, trial, timeout):
         return {"trial": trial, "status": "timeout", "upload_seconds": round(upload_seconds, 3),
                 "ready_or_failure_seconds": round(perf_counter() - started, 3)}
     except HTTPError as exc:
-        return {"trial": trial, "status": "http_error", "http_status": exc.code,
+        status_code = exc.code
+        exc.close()
+        return {"trial": trial, "status": "http_error", "http_status": status_code,
                 "elapsed_seconds": round(perf_counter() - started, 3)}
-    except (URLError, TimeoutError, ConnectionError, OSError, ValueError) as exc:
+    except (URLError, TimeoutError, ConnectionError, HTTPException, OSError, ValueError) as exc:
         return {"trial": trial, "status": type(exc).__name__,
                 "elapsed_seconds": round(perf_counter() - started, 3)}
 

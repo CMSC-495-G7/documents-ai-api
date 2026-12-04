@@ -25,12 +25,12 @@ class BenchmarkWorkloadsTests(unittest.TestCase):
         result = benchmark.summarize([{"success": True, "duration_ms": 3}], 1)
         self.assertIsNone(result["p95_success_ms"])
 
-    @patch("evals.benchmark_workloads.urlopen")
-    def test_stream_requires_complete_answer_and_expected_citation(self, urlopen):
+    @patch("evals.benchmark_workloads.local_request")
+    def test_stream_requires_complete_answer_and_expected_citation(self, local_request):
         body = (b'event: delta\ndata: {"text":"Two"}\n\n'
                 b'event: done\ndata: {"answer":"Two days [1]", "model":"test-model",'
                 b' "citations":[{"document_title":"Synthetic benchmark policy"}]}\n\n')
-        urlopen.return_value = Response(body)
+        local_request.return_value = Response(body)
 
         result = benchmark.request_once("test-token", "ask_stream", "test-model")
 
@@ -38,9 +38,9 @@ class BenchmarkWorkloadsTests(unittest.TestCase):
         self.assertIsNotNone(result["first_delta_ms"])
         self.assertEqual(result["http_status"], 200)
 
-    @patch("evals.benchmark_workloads.urlopen")
-    def test_stream_error_counts_as_failure_even_with_http_200(self, urlopen):
-        urlopen.return_value = Response(b'event: error\ndata: {"detail":"unavailable"}\n\n')
+    @patch("evals.benchmark_workloads.local_request")
+    def test_stream_error_counts_as_failure_even_with_http_200(self, local_request):
+        local_request.return_value = Response(b'event: error\ndata: {"detail":"unavailable"}\n\n')
 
         result = benchmark.request_once("test-token", "ask_stream", "test-model")
 
@@ -48,9 +48,9 @@ class BenchmarkWorkloadsTests(unittest.TestCase):
         self.assertEqual(result["http_status"], 200)
         self.assertEqual(result["error"], "stream_error")
 
-    @patch("evals.benchmark_workloads.urlopen")
-    def test_done_without_streamed_text_is_not_counted_as_success(self, urlopen):
-        urlopen.return_value = Response(
+    @patch("evals.benchmark_workloads.local_request")
+    def test_done_without_streamed_text_is_not_counted_as_success(self, local_request):
+        local_request.return_value = Response(
             b'event: done\ndata: {"answer":"Two days [1]", "model":"test-model",'
             b' "citations":[{"document_title":"Synthetic benchmark policy"}]}\n\n'
         )
@@ -60,8 +60,8 @@ class BenchmarkWorkloadsTests(unittest.TestCase):
         self.assertFalse(result["success"])
         self.assertEqual(result["error"], "missing_delta_answer_model_or_citation")
 
-    @patch("evals.benchmark_workloads.urlopen", side_effect=ConnectionResetError())
-    def test_connection_failure_is_recorded(self, urlopen):
+    @patch("evals.benchmark_workloads.local_request", side_effect=ConnectionResetError())
+    def test_connection_failure_is_recorded(self, local_request):
         result = benchmark.request_once("test-token", "document_list", "test-model")
         self.assertFalse(result["success"])
         self.assertEqual(result["error"], "ConnectionResetError")

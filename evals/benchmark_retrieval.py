@@ -51,7 +51,8 @@ def main():
         document = Document.objects.create(workspace=workspace, title="Synthetic retrieval benchmark", file_path="",
                                            file_type=Document.FileType.PDF, size=0, status=Document.Status.READY,
                                            uploaded_by=user)
-        rng = random.Random(495)
+        # Reproducibility matters for synthetic vectors; these are not security values.
+        rng = random.Random(495)  # nosec B311
         first_vector = None
         started = perf_counter()
         for offset in range(0, CHUNKS, 200):

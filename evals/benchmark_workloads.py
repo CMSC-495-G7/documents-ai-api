@@ -17,11 +17,10 @@ import statistics
 import sys
 from time import perf_counter
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from evals.local_http import local_request
 
-BASE = "http://127.0.0.1:8000"
 TITLE = "Synthetic benchmark policy"
 QUESTION = "How many days per week may employees work remotely?"
 TEXT = QUESTION + " Employees may work remotely two days per week."
@@ -55,11 +54,10 @@ def summarize(samples, elapsed):
 def request_once(token, kind, expected_model):
     headers = {"Authorization": f"Bearer {token}"}
     if kind == "document_list":
-        request = Request(BASE + "/api/documents", headers=headers)
+        path, data, method = "/api/documents", None, "GET"
     else:
         headers.update({"Accept": "text/event-stream", "Content-Type": "application/json"})
-        request = Request(BASE + "/api/ask/stream", headers=headers,
-                          data=json.dumps({"question": QUESTION}).encode("utf-8"), method="POST")
+        path, data, method = "/api/ask/stream", json.dumps({"question": QUESTION}).encode("utf-8"), "POST"
 
     started = perf_counter()
     first_delta_ms = None
@@ -67,7 +65,7 @@ def request_once(token, kind, expected_model):
     error = None
     success = False
     try:
-        with urlopen(request, timeout=75) as response:
+        with local_request(path, headers=headers, data=data, method=method, timeout=75) as response:
             status = response.status
             if kind == "document_list":
                 documents = json.loads(response.read())
@@ -102,6 +100,7 @@ def request_once(token, kind, expected_model):
                     error = "stream_ended_without_done"
     except HTTPError as exc:
         status = exc.code
+        exc.close()
         error = "http_error"
     except (URLError, TimeoutError, ConnectionError, HTTPException, OSError, ValueError) as exc:
         error = type(exc).__name__

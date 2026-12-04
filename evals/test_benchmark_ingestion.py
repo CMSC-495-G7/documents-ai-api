@@ -13,9 +13,9 @@ class IngestionBenchmarkTests(unittest.TestCase):
         self.assertIn(b"%PDF-1.4 test", body)
         self.assertTrue(body.endswith(f"--{boundary}--\r\n".encode()))
 
-    @patch("evals.benchmark_ingestion.urlopen")
-    def test_waits_for_uploaded_document_to_be_ready(self, urlopen):
-        urlopen.side_effect = [
+    @patch("evals.benchmark_ingestion.local_request")
+    def test_waits_for_uploaded_document_to_be_ready(self, local_request):
+        local_request.side_effect = [
             io.BytesIO(json.dumps({"id": 4}).encode()),
             io.BytesIO(json.dumps([{"id": 4, "status": "ready"}]).encode()),
         ]
@@ -24,11 +24,11 @@ class IngestionBenchmarkTests(unittest.TestCase):
 
         self.assertEqual(result["status"], "ready")
         self.assertGreaterEqual(result["ready_or_failure_seconds"], 0)
-        self.assertEqual(urlopen.call_count, 2)
+        self.assertEqual(local_request.call_count, 2)
 
-    @patch("evals.benchmark_ingestion.urlopen")
-    def test_reports_processing_failure(self, urlopen):
-        urlopen.side_effect = [
+    @patch("evals.benchmark_ingestion.local_request")
+    def test_reports_processing_failure(self, local_request):
+        local_request.side_effect = [
             io.BytesIO(json.dumps({"id": 4}).encode()),
             io.BytesIO(json.dumps([{"id": 4, "status": "failed"}]).encode()),
         ]
