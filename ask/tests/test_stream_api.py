@@ -37,6 +37,31 @@ class StreamingAskTests(TransactionTestCase):
             events.append((name.removeprefix("event: "), json.loads(data.removeprefix("data: "))))
         return events
 
+    @patch("core.llm.stream_answer", side_effect=lambda *args: (part for part in ["Answer [1]."]))
+    @patch("core.llm.embed", return_value=[vector(0)])
+    def test_answer_preferences_reach_both_stream_providers(self, embed, stream):
+        self.user.workspace.answer_length = "detailed"
+        for provider in ("openai", "gemini"):
+            with self.subTest(provider=provider):
+                self.user.workspace.answer_provider = provider
+                self.user.workspace.save(update_fields=["answer_provider", "answer_length"])
+                self.read_events(self.ask(self.conversation.id))
+                instructions = stream.call_args.args[1]
+                self.assertIn("Provide a detailed answer", instructions)
+                self.assertIn("only the numbered document excerpts", instructions)
+                self.assertEqual(stream.call_args.args[2], provider)
+
+    @patch("core.llm.stream_answer", side_effect=lambda *args: (part for part in ["Answer [1]."]))
+    @patch("core.llm.embed", return_value=[vector(0)])
+    def test_workspace_passage_limit_applies_to_stream(self, embed, stream):
+        self.user.workspace.max_context_chunks = 6
+        self.user.workspace.save(update_fields=["max_context_chunks"])
+        document = make_ready_document(self.user.workspace, title="More sources")
+        for page in range(1, 8):
+            make_chunk(document, page=page, order=page)
+        events = self.read_events(self.ask(self.conversation.id))
+        self.assertEqual(len(events[-1][1]["citations"]), 6)
+
     @patch("core.llm.embed", side_effect=LLMError("private provider detail"))
     def test_retrieval_failure_returns_502_without_saving(self, embed):
         response = self.ask(self.conversation.id)

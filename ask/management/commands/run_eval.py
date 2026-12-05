@@ -118,7 +118,8 @@ def run_config(user, commit):
         "answer_provider": provider,
         "answer_model": llm.answer_model(provider),
         "cutoff": settings.ASK_SIMILARITY_CUTOFF,
-        "max_chunks": settings.ASK_MAX_CONTEXT_CHUNKS,
+        "max_chunks": user.workspace.max_context_chunks or settings.ASK_MAX_CONTEXT_CHUNKS,
+        "answer_length": user.workspace.answer_length,
     }
 
 

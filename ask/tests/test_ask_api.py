@@ -44,6 +44,29 @@ class AskTestCase(AskRequestMixin, TestCase):
 @patch("core.llm.ask", return_value=ANSWER)
 @patch("core.llm.embed", return_value=[vector(0)])
 class SuccessfulAnswerTests(AskTestCase):
+    def test_answer_preferences_reach_both_providers(self, embed, ask):
+        make_chunk(make_ready_document(self.workspace))
+        self.workspace.answer_length = "concise"
+        for provider in ("openai", "gemini"):
+            with self.subTest(provider=provider):
+                self.workspace.answer_provider = provider
+                self.workspace.save(update_fields=["answer_provider", "answer_length"])
+                self.assertEqual(self.ask().status_code, 200)
+                instructions = ask.call_args.args[1]
+                self.assertIn("Keep the answer concise", instructions)
+                self.assertIn("only the numbered document excerpts", instructions)
+                self.assertEqual(ask.call_args.args[2], provider)
+
+    def test_workspace_passage_limit_applies_to_answers(self, embed, ask):
+        self.workspace.max_context_chunks = 6
+        self.workspace.save(update_fields=["max_context_chunks"])
+        document = make_ready_document(self.workspace)
+        for page in range(1, 8):
+            make_chunk(document, page=page, order=page)
+        response = self.ask()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.json()["citations"]), 6)
+
     def test_returns_answer_with_citations(self, embed, ask):
         document = make_ready_document(self.workspace, title="Employee Handbook")
         chunk = make_chunk(

@@ -11,7 +11,7 @@ from ninja.errors import HttpError
 from ask.models import Answer, Conversation
 from ask.schemas import AskHistoryOut, AskIn, AskOut, AskSettingsIn, AskSettingsOut, ConversationOut, \
     ConversationHistoryOut
-from ask.services import INSTRUCTIONS, NO_ANSWER, ask_question, build_prompt, prepare_question, save_answer
+from ask.services import NO_ANSWER, answer_instructions, ask_question, build_prompt, prepare_question, save_answer
 from core import llm
 from users.permissions import IsAdmin, IsEmployeeOrAdmin, workspace_queryset
 from users.schemas import ErrorOut
@@ -115,7 +115,7 @@ def ask_stream(request, payload: AskIn):
         try:
             if matches:
                 stream = llm.stream_answer(
-                    build_prompt(question, matches, previous_turns), INSTRUCTIONS, provider
+                    build_prompt(question, matches, previous_turns), answer_instructions(user.workspace), provider
                 )
                 parts = []
                 for part in stream:
@@ -150,7 +150,12 @@ def settings_for(workspace):
         {"id": name, "label": label, "available": llm.has_key(name)}
         for name, label in llm.ANSWER_PROVIDERS.items()
     ]
-    return {"answer_provider": workspace.answer_provider, "providers": providers}
+    return {
+        "answer_provider": workspace.answer_provider,
+        "providers": providers,
+        "max_context_chunks": workspace.max_context_chunks,
+        "answer_length": workspace.answer_length,
+    }
 
 
 @router.get("/settings", auth=IsEmployeeOrAdmin(), response=AskSettingsOut)
@@ -160,15 +165,26 @@ def get_settings(request):
 
 @router.patch("/settings", auth=IsAdmin(), response={200: AskSettingsOut, 422: ErrorOut})
 def update_settings(request, payload: AskSettingsIn):
-    provider = payload.answer_provider
-    if provider not in llm.ANSWER_PROVIDERS:
-        raise HttpError(422, "Pick OpenAI or Gemini.")
-    if not llm.has_key(provider):
-        raise HttpError(422, f"{llm.ANSWER_PROVIDERS[provider]} has no API key on the server.")
-
+    if not payload.model_fields_set:
+        raise HttpError(422, "Provide a setting.")
     workspace = request.auth.workspace
-    workspace.answer_provider = provider
-    workspace.save(update_fields=["answer_provider"])
+    fields = []
+    if "answer_provider" in payload.model_fields_set:
+        provider = payload.answer_provider
+        if provider not in llm.ANSWER_PROVIDERS:
+            raise HttpError(422, "Pick OpenAI or Gemini.")
+        if not llm.has_key(provider):
+            raise HttpError(422, f"{llm.ANSWER_PROVIDERS[provider]} has no API key on the server.")
+        workspace.answer_provider = provider
+        fields.append("answer_provider")
+    if "max_context_chunks" in payload.model_fields_set:
+        workspace.max_context_chunks = payload.max_context_chunks
+        fields.append("max_context_chunks")
+    if "answer_length" in payload.model_fields_set:
+        workspace.answer_length = payload.answer_length
+        fields.append("answer_length")
+    if fields:
+        workspace.save(update_fields=fields)
     return settings_for(workspace)
 
 

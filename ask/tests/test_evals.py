@@ -167,6 +167,16 @@ class RunEvalCommandTests(TestCase):
         self.assertTrue(data["rows"][0]["retrieval_hit"])
         self.assertEqual(data["rows"][0]["top_match"]["page"], 3)
 
+    def test_report_records_workspace_answer_settings(self):
+        self.user.workspace.max_context_chunks = 6
+        self.user.workspace.answer_length = "concise"
+        self.user.workspace.save(update_fields=["max_context_chunks", "answer_length"])
+        self.run_eval()
+        report = next((self.folder / "results").glob("*-abc1234.json"))
+        config = json.loads(report.read_text(encoding="utf-8"))["config"]
+        self.assertEqual(config["max_chunks"], 6)
+        self.assertEqual(config["answer_length"], "concise")
+
     def test_adds_one_line_per_run_to_runs_csv(self):
         self.run_eval()
         self.run_eval()

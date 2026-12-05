@@ -36,6 +36,8 @@ class GetSettingsTests(AskSettingsTestCase):
             response.json(),
             {
                 "answer_provider": "openai",
+                "max_context_chunks": None,
+                "answer_length": "default",
                 "providers": [
                     {"id": "openai", "label": "OpenAI", "available": True},
                     {"id": "gemini", "label": "Gemini", "available": True},
@@ -57,6 +59,63 @@ class GetSettingsTests(AskSettingsTestCase):
 
 @override_settings(**BOTH_KEYS)
 class UpdateSettingsTests(AskSettingsTestCase):
+    def test_admin_saves_answer_preferences_for_workspace(self):
+        other = make_workspace(slug="other", name="Other")
+        token = create_access_token(self.admin)
+        response = self.client.patch(
+            "/api/ask/settings",
+            {"answer_length": "concise"},
+            content_type="application/json", headers=auth_header(token),
+        )
+        self.assertEqual(response.status_code, 200)
+        self.workspace.refresh_from_db()
+        other.refresh_from_db()
+        self.assertEqual(self.workspace.answer_length, "concise")
+        self.assertEqual(other.answer_length, "default")
+
+    def test_preferences_reject_invalid_values_and_employee_updates(self):
+        for user, data, status in [
+            (self.admin, {"answer_length": "huge"}, 422),
+            (self.admin, {"answer_format": "paragraphs"}, 422),
+            (make_user(), {"answer_length": "detailed"}, 403),
+        ]:
+            with self.subTest(data=data):
+                response = self.client.patch(
+                    "/api/ask/settings", data, content_type="application/json",
+                    headers=auth_header(create_access_token(user)),
+                )
+                self.assertEqual(response.status_code, status)
+        self.workspace.refresh_from_db()
+        self.assertEqual(self.workspace.answer_length, "default")
+
+    def update_passages(self, value, user=None):
+        token = create_access_token(user or self.admin)
+        return self.client.patch(
+            "/api/ask/settings", {"max_context_chunks": value},
+            content_type="application/json", headers=auth_header(token),
+        )
+
+    def test_admin_can_set_and_reset_passages_for_workspace(self):
+        other = make_workspace(slug="sales", name="Sales")
+        response = self.update_passages(6)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["max_context_chunks"], 6)
+        self.workspace.refresh_from_db()
+        other.refresh_from_db()
+        self.assertEqual(self.workspace.max_context_chunks, 6)
+        self.assertIsNone(other.max_context_chunks)
+        self.assertEqual(self.update_passages(None).status_code, 200)
+        self.workspace.refresh_from_db()
+        self.assertIsNone(self.workspace.max_context_chunks)
+
+    def test_employees_and_invalid_counts_cannot_change_passages(self):
+        self.assertEqual(self.update_passages(6, user=make_user()).status_code, 403)
+        for value in (0, 11, True, 1.5, "6"):
+            with self.subTest(value=value):
+                self.assertEqual(self.update_passages(value).status_code, 422)
+        self.workspace.refresh_from_db()
+        self.assertIsNone(self.workspace.max_context_chunks)
+
     def test_admin_switches_to_gemini(self):
         response = self.update_settings("gemini")
 
