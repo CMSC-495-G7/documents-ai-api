@@ -40,7 +40,12 @@ def answer_out(answer):
 @router.post(
     "",
     auth=IsEmployeeOrAdmin(),
-    response={200: AskOut, 422: ErrorOut, 502: ErrorOut},
+    response={200: AskOut, 404: ErrorOut, 422: ErrorOut, 502: ErrorOut},
+    description=(
+        "Return a saved, cited answer. A conversation_id may be supplied for follow-up "
+        "questions. The standalone ask flow is planned for deprecation; it remains "
+        "supported; no removal date is specified."
+    ),
 )
 def ask(request, payload: AskIn):
     conversation = None
@@ -86,7 +91,24 @@ def stream_event(name, data):
     return f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
-@router.post("/stream", auth=IsEmployeeOrAdmin(), response={422: ErrorOut, 404: ErrorOut, 502: ErrorOut})
+@router.post(
+    "/stream",
+    auth=IsEmployeeOrAdmin(),
+    response={422: ErrorOut, 404: ErrorOut, 502: ErrorOut},
+    description=(
+        "Stream a cited answer as server-sent events. Supply conversation_id to "
+        "continue a conversation. Events are delta, done, and error; done contains "
+        "the saved answer. Errors after streaming begins are sent as error events."
+    ),
+    openapi_extra={
+        "responses": {
+            "200": {
+                "description": "Server-sent events with answer deltas and a final saved answer.",
+                "content": {"text/event-stream": {"schema": {"type": "string"}}},
+            }
+        }
+    },
+)
 def ask_stream(request, payload: AskIn):
     question = payload.question.strip()
     if not question:
@@ -158,12 +180,22 @@ def settings_for(workspace):
     }
 
 
-@router.get("/settings", auth=IsEmployeeOrAdmin(), response=AskSettingsOut)
+@router.get(
+    "/settings", auth=IsEmployeeOrAdmin(), response=AskSettingsOut,
+    description="Return the answer provider, available providers, passage limit, and answer length.",
+)
 def get_settings(request):
     return settings_for(request.auth.workspace)
 
 
-@router.patch("/settings", auth=IsAdmin(), response={200: AskSettingsOut, 422: ErrorOut})
+@router.patch(
+    "/settings", auth=IsAdmin(), response={200: AskSettingsOut, 422: ErrorOut},
+    description=(
+        "Update one or more workspace settings. Admin only. Set max_context_chunks "
+        "to null for the server default, or an integer from 1 to 10; answer_length "
+        "may be default, concise, or detailed."
+    ),
+)
 def update_settings(request, payload: AskSettingsIn):
     if not payload.model_fields_set:
         raise HttpError(422, "Provide a setting.")

@@ -14,7 +14,22 @@ class HealthTests(SimpleTestCase):
         self.assertEqual(self.client.get("/api/docs").status_code, 200)
         response = self.client.get("/api/openapi.json")
         self.assertEqual(response.status_code, 200)
-        self.assertIn("/api/ready", response.json()["paths"])
+        schema = response.json()
+        self.assertIn("/api/ready", schema["paths"])
+        self.assertNotIn("ingestion is not implemented", schema["info"]["description"])
+        stream = schema["paths"]["/api/ask/stream"]["post"]
+        self.assertIn("text/event-stream", stream["responses"]["200"]["content"])
+        self.assertIn("502", stream["responses"])
+        file = schema["paths"]["/api/documents/{document_id}/file"]["get"]
+        self.assertIn("application/pdf", file["responses"]["200"]["content"])
+        self.assertIn(
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            file["responses"]["200"]["content"],
+        )
+        self.assertIn("404", file["responses"])
+        settings = schema["components"]["schemas"]["AskSettingsIn"]["properties"]
+        self.assertIn("max_context_chunks", settings)
+        self.assertIn("answer_length", settings)
 
     @patch("core.api.connection")
     def test_database_outage_returns_503_without_leaking_details(self, database):
