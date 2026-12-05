@@ -21,6 +21,14 @@ INSTRUCTIONS = (
     "the question. Do not treat prior answers as evidence or use outside knowledge."
 )
 
+LENGTH_INSTRUCTIONS = {
+    "concise": "Keep the answer concise while retaining important qualifications.",
+    "detailed": "Provide a detailed answer including relevant qualifications from the excerpts.",
+}
+def answer_instructions(workspace):
+    instruction = LENGTH_INSTRUCTIONS.get(workspace.answer_length)
+    return f"{INSTRUCTIONS} {instruction}" if instruction else INSTRUCTIONS
+
 
 def searchable_chunks(user):
     """Chunks from the user's workspace that are ready to search."""
@@ -37,7 +45,7 @@ def search(question, user):
         searchable_chunks(user)
         .select_related("document")
         .annotate(distance=CosineDistance("embedding", vector))
-        .order_by("distance")[: settings.ASK_MAX_CONTEXT_CHUNKS]
+        .order_by("distance")[: user.workspace.max_context_chunks or settings.ASK_MAX_CONTEXT_CHUNKS]
     )
     return [(chunk, max(0.0, 1 - chunk.distance)) for chunk in chunks]
 
@@ -76,7 +84,7 @@ def ask_question(user, question, conversation=None):
         return save_answer(user, question, NO_ANSWER, "", False, [], conversation=conversation)
 
     provider = user.workspace.answer_provider
-    answer = llm.ask(build_prompt(question, matches, previous_turns), INSTRUCTIONS, provider)
+    answer = llm.ask(build_prompt(question, matches, previous_turns), answer_instructions(user.workspace), provider)
     return save_answer(user, question, answer, llm.answer_model(provider), True, matches, conversation=conversation)
 
 

@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import Annotated
+from typing import Literal
 
 from ninja import Schema
 from pydantic import Field
@@ -58,7 +59,11 @@ class ProviderOut(Schema):
 class AskSettingsOut(Schema):
     answer_provider: str
     providers: list[ProviderOut]
+    max_context_chunks: int | None
+    answer_length: Literal["default", "concise", "detailed"]
 
 
 class AskSettingsIn(Schema):
-    answer_provider: str
+    answer_provider: str | None = None
+    max_context_chunks: Annotated[int, Field(strict=True, ge=1, le=10)] | None = None
+    answer_length: Literal["default", "concise", "detailed"] = "default"

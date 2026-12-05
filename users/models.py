@@ -16,6 +16,9 @@ class Workspace(models.Model):
         choices=AnswerProvider,
         default=AnswerProvider.OPENAI,
     )
+    max_context_chunks = models.PositiveSmallIntegerField(null=True, blank=True)
+    answer_length = models.CharField(max_length=20, default="default")
+    answer_format = models.CharField(max_length=20, default="default")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
