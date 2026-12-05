@@ -1,8 +1,8 @@
 # DocumentsAI API
 
-Local Django Ninja API with PostgreSQL 17 and pgvector. This is a development
-scaffold: health checks, interactive API documentation, sign-in, document upload,
-background document ingestion, and question answering are available.
+DocumentsAI's Django Ninja API uses PostgreSQL 17 and pgvector for authenticated
+document ingestion, cited answers, conversations, and streamed responses. The
+included Docker Compose setup is for local development.
 
 To check the tagged Alpha release end to end, follow [VERIFY.md](VERIFY.md).
 The instructions below describe the current code, including changes made after
@@ -24,8 +24,9 @@ that release.
   workspace, skips the LLM below the similarity cutoff, and saves each answer
   with its citations. Conversation endpoints group answers and support follow-up
   questions. `POST /api/ask/stream` streams an answer as server-sent events.
-  `GET /api/ask/settings` lists providers; admins can choose an answer provider
-  with `PATCH /api/ask/settings`.
+  `GET /api/ask/settings` lists workspace settings; admins can change the
+  answer provider, document passage count, and answer length with
+  `PATCH /api/ask/settings`.
 
 `core/llm.py` makes every LLM call. Embeddings use OpenAI. Answers use OpenAI
 or Gemini, picked per workspace. `LLM_PROVIDER` in `.env` is `fake` (default, no
@@ -76,6 +77,38 @@ Open:
 - [Database and pgvector check](http://127.0.0.1:8000/api/ready)
 - [OpenAPI schema](http://127.0.0.1:8000/api/openapi.json)
 
+### Swagger and the OpenAPI schema
+
+Django Ninja generates Swagger UI and the OpenAPI schema from the running API;
+there is no separate Swagger server to install. Start or rebuild the stack first,
+then open `/api/docs` to browse operations, request schemas, and responses.
+The schema at `/api/openapi.json` is generated from the code currently running.
+Swagger UI's browser assets may require internet access.
+
+To call an authenticated operation in Swagger:
+
+1. Expand `POST /api/auth/login`, choose **Try it out**, enter a local test
+   account's email and password, and execute the request.
+2. Copy the `access` token from the response. Choose **Authorize** and enter
+   the token in the bearer fields required for the operation (Swagger lists
+   `JWTAuth`, `IsAdmin`, and `IsEmployeeOrAdmin` separately). Do not include
+   the `Bearer` prefix in these fields.
+3. Execute the desired endpoint. Admin-only operations still require an admin
+   token; other workspace and ownership restrictions also apply.
+
+To save a local snapshot for review or import into another tool:
+
+```sh
+curl -o openapi.json http://127.0.0.1:8000/api/openapi.json
+```
+
+On Windows PowerShell, use `curl.exe` rather than the PowerShell alias, or run
+`Invoke-WebRequest http://127.0.0.1:8000/api/openapi.json -OutFile openapi.json`.
+The snapshot is not automatically updated: regenerate it after changing the API.
+Use the configured host port if it differs from 8000. Some clients, including
+Swagger UI, may not display server-sent events incrementally; see the streaming
+section below for event semantics.
+
 The health check returns:
 
 ```json
@@ -105,13 +138,16 @@ from starting; check `docker compose logs api` for the error.
 
 ## Test accounts and sign-in
 
-Create the Engineering workspace with one admin and one employee (safe to run again):
+Create the Engineering workspace with one admin and one employee for local testing:
 
 ```sh
 docker compose exec api python manage.py seed_identity
 ```
 
 Emails and passwords come from `SEED_*` in `.env` (defaults are in `.env.example`).
+Running the command again resets the matching accounts' passwords, roles, and
+workspace to those configured values. Use it only for the intended local test
+accounts.
 Sign in with `POST /api/auth/login`, then send `Authorization: Bearer <access>` on
 other requests. Every endpoint needs a token unless it sets `auth=None`.
 
@@ -122,6 +158,15 @@ returns the question, the answer, the model name, and the cited chunks (document
 title, page or section, text, and score), best match first. It only searches
 `ready` documents in the user's workspace and saves each completed question,
 answer, and citation.
+
+**Transition to conversations:** The original standalone `POST /api/ask`
+flow is planned for deprecation in favor of conversation-based chat. It is
+still supported, including requests without a conversation ID; no removal date
+is specified. For the current UI-style flow, create a conversation with
+`POST /api/ask/conversations`, then send questions to `POST /api/ask/stream`
+with its `conversation_id`. The existing non-streaming `POST /api/ask` also
+accepts a conversation ID. Conversation endpoints manage and retrieve
+conversations; they do not themselves generate answers.
 
 To ask follow-up questions in a conversation:
 
@@ -160,6 +205,24 @@ Answers come from OpenAI by default. Admins can switch their workspace to Gemini
 in the UI's Settings (`PATCH /api/ask/settings`), which needs `GEMINI_API_KEY` in
 `.env`. Embeddings always use OpenAI. With `LLM_PROVIDER=fake` (the default),
 nothing calls out.
+
+### Workspace chat settings
+
+`GET /api/ask/settings` returns the answer provider, availability of each
+provider, `max_context_chunks`, and `answer_length`. An admin can update one
+or more fields with `PATCH /api/ask/settings`, for example:
+
+```json
+{"answer_provider": "openai", "max_context_chunks": 6, "answer_length": "concise"}
+```
+
+The passage count is an integer from 1 to 10. Set it to `null` to use the
+server's `ASK_MAX_CONTEXT_CHUNKS` default (5 unless configured otherwise).
+Answer length is `default`, `concise`, or `detailed`. These settings apply
+across the workspace to both non-streamed and streamed answers. A provider
+must be available on the server before it can be selected; changing the answer
+provider does not change the embedding provider. Each control in the admin UI
+has its own save button.
 
 If the AI service fails or takes longer than `LLM_TIMEOUT_SECONDS`, a regular
 request or a streaming request that has not started returns a 502. A streaming
@@ -246,8 +309,10 @@ Copy-Item .env.example .env
 - **Database authentication fails after changing credentials:** the PostgreSQL
   image applies its credentials when the volume is first initialized. Restore
   the original values, or use the reset command below if you can discard the data.
-- **Source or dependency changes:** rerun `docker compose up --build`. Source is
-  copied into the image; local edits are not mounted into the running container.
+- **Source or dependency changes:** Compose bind-mounts the API application
+  source into the containers. The Django development server reloads API code;
+  restart the worker after changing worker code. Rebuild with
+  `docker compose up -d --build` after dependency or Dockerfile changes.
 
 Compose connects the API to `db:5432` inside its network. `DJANGO_DEBUG` is enabled for local
 development and API docs assets. This setup uses Django's development server and

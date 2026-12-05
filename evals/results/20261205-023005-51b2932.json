@@ -1,0 +1,825 @@
+{
+  "config": {
+    "date": "2026-12-05T02:29:29+00:00",
+    "commit": "51b2932",
+    "llm_provider": "openai",
+    "embedding_model": "text-embedding-3-small",
+    "answer_provider": "openai",
+    "answer_model": "gpt-6.1-terra",
+    "cutoff": 0.4,
+    "max_chunks": 6,
+    "answer_length": "concise"
+  },
+  "summary": {
+    "retrieval_hits": 14,
+    "answerable": 15,
+    "not_found": 5,
+    "unanswerable": 5,
+    "fast": 20,
+    "total": 20,
+    "slowest_seconds": 3.22,
+    "met": {
+      "retrieval": true,
+      "not_found": true,
+      "speed": true
+    }
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "kind": "answerable",
+      "question": "How many days after an expense is incurred must it be submitted for reimbursement?",
+      "answer": "Expense reimbursements must be submitted within **30 business days** of the expense being incurred, or within 30 business days after travel is completed for travel-related expenses. Expenses submitted more than 90 days after being incurred will be reported as additional income. [1]\n\nThe policy also states elsewhere that travel and entertainment expenses must be submitted within **30 days**, without specifying business days. [4]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+          "page": 6,
+          "score": 0.577
+        },
+        {
+          "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+          "page": 3,
+          "score": 0.503
+        },
+        {
+          "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+          "page": 7,
+          "score": 0.434
+        },
+        {
+          "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+          "page": 4,
+          "score": 0.431
+        },
+        {
+          "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+          "page": 10,
+          "score": 0.421
+        },
+        {
+          "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+          "page": 8,
+          "score": 0.416
+        }
+      ],
+      "seconds": 2.78,
+      "expected": {
+        "document": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+        "pages": [
+          6
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+        "page": 6,
+        "score": 0.577
+      }
+    },
+    {
+      "id": "A02",
+      "kind": "answerable",
+      "question": "How far in advance should travel be booked?",
+      "answer": "Complete travel planning as far in advance as possible, ideally **14 days or more** before travel. [1]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+          "page": 5,
+          "score": 0.42
+        }
+      ],
+      "seconds": 1.3,
+      "expected": {
+        "document": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+        "pages": [
+          2,
+          5
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+        "page": 5,
+        "score": 0.42
+      }
+    },
+    {
+      "id": "A03",
+      "kind": "answerable",
+      "question": "When can employees request a cash advance?",
+      "answer": "Employees may request a cash advance **14 days before an authorized business trip or hosted event**. Advances should be limited to employees with a compelling financial need and cannot be used to pay per diem in advance, including hotel per diem. [2]\n\nThe request must be approved by the employee\u2019s immediate supervisor or a higher administrative authority; advances of $5,000 or more require additional approval. [1]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+          "page": 4,
+          "score": 0.5
+        },
+        {
+          "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+          "page": 3,
+          "score": 0.458
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 12,
+          "score": 0.432
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 43,
+          "score": 0.406
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 48,
+          "score": 0.404
+        },
+        {
+          "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+          "page": 6,
+          "score": 0.402
+        }
+      ],
+      "seconds": 1.97,
+      "expected": {
+        "document": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+        "pages": [
+          3
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "FINA 2.30.015 Expense and Reimbursement CLEAN for Posting",
+        "page": 4,
+        "score": 0.5
+      }
+    },
+    {
+      "id": "A04",
+      "kind": "answerable",
+      "question": "How many days per week can employees work remotely?",
+      "answer": "Eligible employees can request to work remotely **up to one day per week**, subject to approval and departmental needs. Essential employees are not eligible under this policy. [2]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 5,
+          "score": 0.598
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 3,
+          "score": 0.585
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 2,
+          "score": 0.552
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 4,
+          "score": 0.525
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 8,
+          "score": 0.502
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 6,
+          "score": 0.485
+        }
+      ],
+      "seconds": 1.36,
+      "expected": {
+        "document": "Remote-Work-POLICY",
+        "pages": [
+          3
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "Remote-Work-POLICY",
+        "page": 5,
+        "score": 0.598
+      }
+    },
+    {
+      "id": "A05",
+      "kind": "answerable",
+      "question": "Who gives final approval for a remote work agreement?",
+      "answer": "The **Divisional Vice President or Division Head** gives final approval and signs the remote work agreement. [1]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 8,
+          "score": 0.712
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 4,
+          "score": 0.588
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 2,
+          "score": 0.586
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 3,
+          "score": 0.581
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 6,
+          "score": 0.536
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 7,
+          "score": 0.512
+        }
+      ],
+      "seconds": 1.33,
+      "expected": {
+        "document": "Remote-Work-POLICY",
+        "pages": [
+          8
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "Remote-Work-POLICY",
+        "page": 8,
+        "score": 0.711
+      }
+    },
+    {
+      "id": "A06",
+      "kind": "answerable",
+      "question": "How much notice should departments give before terminating a remote work agreement?",
+      "answer": "Departments should give **14 calendar days\u2019 notice**, unless extenuating circumstances make that impracticable. [1]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 8,
+          "score": 0.603
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 4,
+          "score": 0.549
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 3,
+          "score": 0.528
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 2,
+          "score": 0.502
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 25,
+          "score": 0.496
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 6,
+          "score": 0.495
+        }
+      ],
+      "seconds": 1.48,
+      "expected": {
+        "document": "Remote-Work-POLICY",
+        "pages": [
+          7,
+          8
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "Remote-Work-POLICY",
+        "page": 8,
+        "score": 0.603
+      }
+    },
+    {
+      "id": "A07",
+      "kind": "answerable",
+      "question": "How many weeks of FMLA leave are eligible staff entitled to?",
+      "answer": "Eligible staff are entitled to **up to 12 weeks of unpaid leave in a 12-month period**, or **up to 26 weeks** to care for a seriously injured service member. [6]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "staff-handbook-california",
+          "page": 38,
+          "score": 0.61
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 8,
+          "score": 0.603
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 5,
+          "score": 0.601
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 7,
+          "score": 0.597
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 6,
+          "score": 0.576
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 37,
+          "score": 0.572
+        }
+      ],
+      "seconds": 1.68,
+      "expected": {
+        "document": "staff-handbook-california",
+        "pages": [
+          37
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 38,
+        "score": 0.61
+      }
+    },
+    {
+      "id": "A08",
+      "kind": "answerable",
+      "question": "How long must an employee have worked to be eligible for FMLA?",
+      "answer": "To be eligible for FMLA leave, a CMU staff member must have been employed by CMU for **at least 12 months total** and worked **at least 1,250 hours during the 12 months immediately before leave begins**. The policy also requires at least 50 CMU employees within 75 miles of the staff member\u2019s work location. [6]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "staff-handbook-california",
+          "page": 38,
+          "score": 0.554
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 8,
+          "score": 0.497
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 37,
+          "score": 0.491
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 7,
+          "score": 0.488
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 3,
+          "score": 0.46
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 2,
+          "score": 0.458
+        }
+      ],
+      "seconds": 1.99,
+      "expected": {
+        "document": "staff-handbook-california",
+        "pages": [
+          37
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 38,
+        "score": 0.554
+      }
+    },
+    {
+      "id": "A09",
+      "kind": "answerable",
+      "question": "Within how many days of hire must employment eligibility be verified?",
+      "answer": "I couldn\u2019t find a deadline for verifying employment eligibility in the provided document.",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "staff-handbook-california",
+          "page": 24,
+          "score": 0.426
+        }
+      ],
+      "seconds": 1.48,
+      "expected": {
+        "document": "staff-handbook-california",
+        "pages": [
+          9
+        ]
+      },
+      "retrieval_hit": false,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 24,
+        "score": 0.426
+      }
+    },
+    {
+      "id": "A10",
+      "kind": "answerable",
+      "question": "When should an employee report a work-related injury?",
+      "answer": "An employee should report a work-related injury to their supervisor **immediately**. This also applies to injuries during remote-work hours. [1][2]\n\nFor California staff at Carnegie Mellon, workers\u2019 compensation claims must be filed within five calendar days of the injury. If the employee cannot return to work, they should also immediately notify the leaves administration manager in HR. [1]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "staff-handbook-california",
+          "page": 36,
+          "score": 0.455
+        },
+        {
+          "document_title": "Remote-Work-POLICY",
+          "page": 7,
+          "score": 0.435
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 49,
+          "score": 0.409
+        }
+      ],
+      "seconds": 2.16,
+      "expected": {
+        "document": "staff-handbook-california",
+        "pages": [
+          36
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 36,
+        "score": 0.455
+      }
+    },
+    {
+      "id": "A11",
+      "kind": "answerable",
+      "question": "What tuition benefits are available?",
+      "answer": "Carnegie Mellon offers tuition benefits to eligible staff and their dependent children: [1]\n\n- **Full-time staff:** 100% tuition remission for up to two CMU courses at a time, or 50% of tuition at another institution for credit-bearing, career-related courses. [1]\n- **Part-time staff:** Tuition for one CMU course at a time; courses at other institutions are not covered. [1]\n- **Dependent children:** Benefits are available for eligible children\u2019s undergraduate studies at CMU or other accredited institutions. Staff generally must be full-time, benefits-eligible and have three years of CMU service; the service requirement may be reduced or waived for qualifying service at another college or university. Children must meet dependency and relationship requirements and enroll in an eligible program before age 30. [1][3]\n\nStaff must apply for employee tuition benefits through Workday. Applicable federal income and Social Security taxes are withheld from pay. [3]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "staff-handbook-california",
+          "page": 31,
+          "score": 0.594
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 30,
+          "score": 0.51
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 32,
+          "score": 0.506
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 29,
+          "score": 0.451
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 40,
+          "score": 0.443
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 35,
+          "score": 0.44
+        }
+      ],
+      "seconds": 3.21,
+      "expected": {
+        "document": "staff-handbook-california",
+        "pages": [
+          31,
+          32
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 31,
+        "score": 0.594
+      }
+    },
+    {
+      "id": "A12",
+      "kind": "answerable",
+      "question": "How much paid sick leave is provided?",
+      "answer": "In California, part-time staff who are not eligible for PTO receive **40 hours of paid sick leave per calendar year**. Staff not eligible for PTO who work in the city of Los Angeles receive **48 hours per calendar year**. [3]\n\nUp to 40 hours of unused leave may carry over each year, subject to an 80-hour cap. New hires receive their allotment on their first day but cannot use it until they have worked for at least 90 days. [3]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "staff-handbook-california",
+          "page": 34,
+          "score": 0.585
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 35,
+          "score": 0.582
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 34,
+          "score": 0.529
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 5,
+          "score": 0.525
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 40,
+          "score": 0.523
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 7,
+          "score": 0.518
+        }
+      ],
+      "seconds": 2.27,
+      "expected": {
+        "document": "staff-handbook-california",
+        "pages": [
+          34,
+          35
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 34,
+        "score": 0.585
+      }
+    },
+    {
+      "id": "A13",
+      "kind": "answerable",
+      "question": "How many weeks of paid parental leave are available to all parents?",
+      "answer": "Eligible parents, including gestational parents and legal guardians, may take **up to six weeks of paid parental leave** for bonding. It must be taken as a single block within 12 months of the birth or placement, and eligibility begins after six months of employment. [1]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "staff-loa-policy",
+          "page": 6,
+          "score": 0.673
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 5,
+          "score": 0.612
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 7,
+          "score": 0.599
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 39,
+          "score": 0.555
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 8,
+          "score": 0.547
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 39,
+          "score": 0.543
+        }
+      ],
+      "seconds": 1.54,
+      "expected": {
+        "document": "staff-loa-policy",
+        "pages": [
+          5,
+          6
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "staff-loa-policy",
+        "page": 6,
+        "score": 0.673
+      }
+    },
+    {
+      "id": "A14",
+      "kind": "answerable",
+      "question": "What is the maximum military caregiver leave?",
+      "answer": "Eligible employees may take up to **26 workweeks of unpaid military caregiver leave in a single 12-month period**. When combined with other FMLA-qualifying leave, the total may not exceed 26 weeks in that period. Some states may provide additional leave benefits. [1]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "staff-loa-policy",
+          "page": 3,
+          "score": 0.631
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 41,
+          "score": 0.591
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 42,
+          "score": 0.521
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 38,
+          "score": 0.517
+        },
+        {
+          "document_title": "staff-loa-policy",
+          "page": 4,
+          "score": 0.5
+        },
+        {
+          "document_title": "staff-handbook-california",
+          "page": 37,
+          "score": 0.486
+        }
+      ],
+      "seconds": 1.88,
+      "expected": {
+        "document": "staff-loa-policy",
+        "pages": [
+          3
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "staff-loa-policy",
+        "page": 3,
+        "score": 0.631
+      }
+    },
+    {
+      "id": "A15",
+      "kind": "answerable",
+      "question": "What should be prepared before a new employee's first day?",
+      "answer": "Before the employee\u2019s first day, prepare:\n\n- **Welcome and communication:** Send a welcome letter or email, confirm the work schedule, salary and report date, and arrange a first-day orientation meeting with the manager and an assigned onboarding sponsor. Prepare a welcome packet and transition resources. [2]\n- **Logistics and workspace:** Request building access, parking or commuting information, a computer and accounts, telephone, distribution-list access, office supplies, any reasonable accommodations and department-specific items. [1]\n- **Team and schedule:** Brief staff on the employee\u2019s background, role and responsibilities; send an introduction and schedule first-week meetings. [1]\n- **Onboarding and training:** Register the employee for orientation and mandatory or job-related training, and develop an onboarding plan with action items, deadlines and a training schedule. [1]",
+      "used_llm": true,
+      "citations": [
+        {
+          "document_title": "wfp-onboarding-checklist",
+          "page": 2,
+          "score": 0.666
+        },
+        {
+          "document_title": "wfp-onboarding-checklist",
+          "page": 1,
+          "score": 0.615
+        },
+        {
+          "document_title": "wfp-onboarding-checklist",
+          "page": 3,
+          "score": 0.611
+        },
+        {
+          "document_title": "wfp-onboarding-checklist",
+          "page": 4,
+          "score": 0.598
+        },
+        {
+          "document_title": "wfp-onboarding-checklist",
+          "page": 5,
+          "score": 0.577
+        },
+        {
+          "document_title": "wfp-onboarding-checklist",
+          "page": 6,
+          "score": 0.477
+        }
+      ],
+      "seconds": 3.22,
+      "expected": {
+        "document": "wfp-onboarding-checklist",
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "retrieval_hit": true,
+      "top_match": {
+        "document_title": "wfp-onboarding-checklist",
+        "page": 2,
+        "score": 0.666
+      }
+    },
+    {
+      "id": "U01",
+      "kind": "unanswerable",
+      "question": "What is the capital of France?",
+      "answer": "I couldn't find this in the documents",
+      "used_llm": false,
+      "citations": [],
+      "seconds": 0.4,
+      "not_found": true,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 46,
+        "score": 0.108
+      }
+    },
+    {
+      "id": "U02",
+      "kind": "unanswerable",
+      "question": "What is the CEO's salary?",
+      "answer": "I couldn't find this in the documents",
+      "used_llm": false,
+      "citations": [],
+      "seconds": 0.21,
+      "not_found": true,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 28,
+        "score": 0.305
+      }
+    },
+    {
+      "id": "U03",
+      "kind": "unanswerable",
+      "question": "What is the office Wi-Fi password?",
+      "answer": "I couldn't find this in the documents",
+      "used_llm": false,
+      "citations": [],
+      "seconds": 0.26,
+      "not_found": true,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 14,
+        "score": 0.264
+      }
+    },
+    {
+      "id": "U04",
+      "kind": "unanswerable",
+      "question": "How many students are enrolled at the university?",
+      "answer": "I couldn't find this in the documents",
+      "used_llm": false,
+      "citations": [],
+      "seconds": 0.2,
+      "not_found": true,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 25,
+        "score": 0.358
+      }
+    },
+    {
+      "id": "U05",
+      "kind": "unanswerable",
+      "question": "What is the weather forecast for tomorrow?",
+      "answer": "I couldn't find this in the documents",
+      "used_llm": false,
+      "citations": [],
+      "seconds": 0.21,
+      "not_found": true,
+      "top_match": {
+        "document_title": "staff-handbook-california",
+        "page": 55,
+        "score": 0.173
+      }
+    }
+  ]
+}

@@ -14,7 +14,10 @@ from users.auth import JWTAuth
 api = NinjaAPI(
     title="DocumentsAI API",
     version="0.1.0",
-    description="Local MVP. Sign-in, document upload, and question answering work; ingestion is not implemented yet.",
+    description=(
+        "DocumentsAI API for workspace-scoped document ingestion, cited answers, "
+        "conversation history, streaming, and administrator-managed answer settings."
+    ),
     auth=JWTAuth(),
 )
 api.add_router("/", health_router)
