@@ -82,7 +82,24 @@ def delete_document(request, document_id: int):
     return 204, None
 
 
-@router.get("/{document_id}/file", response={404: ErrorOut})
+@router.get(
+    "/{document_id}/file",
+    response={404: ErrorOut},
+    description="Open the original PDF or DOCX from the authenticated user's workspace.",
+    openapi_extra={
+        "responses": {
+            "200": {
+                "description": "Original document, displayed inline when supported.",
+                "content": {
+                    "application/pdf": {"schema": {"type": "string", "format": "binary"}},
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+                        "schema": {"type": "string", "format": "binary"}
+                    },
+                },
+            }
+        }
+    },
+)
 def get_document_file(request, document_id: int):
     document = workspace_queryset(Document, request.auth).filter(
         pk=document_id

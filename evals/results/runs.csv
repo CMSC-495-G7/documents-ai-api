@@ -1,2 +1,5 @@
 date,commit,llm_provider,embedding_model,answer_model,cutoff,retrieval_hits,answerable,not_found,unanswerable,fast,total,slowest_seconds,report
 2026-11-23T05:46:12+00:00,5446364,openai,text-embedding-3-small,gpt-5-mini,0.4,13,15,5,5,20,20,11.96,20261123-054740-5446364.json
+2026-12-04T23:38:38+00:00,c311fb6,openai,text-embedding-3-small,gpt-6-luna,0.4,13,15,5,5,20,20,3.43,20261204-233906-c311fb6.json
+2026-12-05T02:25:20+00:00,51b2932,openai,text-embedding-3-small,gpt-6-luna,0.4,14,15,5,5,20,20,2.77,20261205-022547-51b2932.json
+2026-12-05T02:29:29+00:00,51b2932,openai,text-embedding-3-small,gpt-6.1-terra,0.4,14,15,5,5,20,20,3.22,20261205-023005-51b2932.json
